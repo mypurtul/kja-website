@@ -1,0 +1,587 @@
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background: #ffffff;
+  color: #333;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+/* Color Variables */
+:root {
+  --primary: #ff6a00;
+  --primary-dark: #e65c00;
+  --dark: #111111;
+  --light-gray: #f8f9fa;
+  --text-muted: #666;
+}
+
+/* --- 1. VARIABLES & RESET --- */
+:root {
+  --primary: #e86c14; /* Oranye KJA */
+  --primary-dark: #c55a0f;
+  --dark-bg: #111111;
+  --top-bar-bg: #1a1a1a;
+  --transition: all 0.4s ease;
+}
+
+/* --- 2. NAVBAR CONTAINER (The Parent) --- */
+.navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  transition: var(--transition);
+}
+
+/* --- 3. TOP BAR (Operating Hours) --- */
+.top-bar {
+  background: var(--top-bar-bg);
+  color: #bbb;
+  padding: 8px 8%;
+  font-size: 11px;
+  border-bottom: 1px solid #222;
+  transition: var(--transition);
+  overflow: hidden;
+  max-height: 40px; /* Tinggi normal */
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- 4. STATUS INDICATOR & ANIMATION --- */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-dot.online {
+  background-color: #25d366;
+  box-shadow: 0 0 8px #25d366;
+  animation: pulse-green 2s infinite;
+}
+
+.status-dot.offline {
+  background-color: #ff4d4d;
+}
+
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* --- 5. MAIN NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%; 
+  background: rgba(17, 17, 17, 0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  transition: var(--transition);
+}
+
+/* --- 6. SHRUNK STATE (Saat Scroll Kebawah) --- */
+/* Top bar menghilang halus */
+.navbar-shrunk .top-bar {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  opacity: 0;
+}
+
+/* Navbar mengecil */
+.navbar-shrunk .navbar {
+  padding: 12px 8%; 
+  background: rgba(0, 0, 0, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-shrunk .nav-logo-img {
+  height: 35px; /* Logo mengecil */
+}
+
+.navbar-shrunk .nav-brand-text {
+  font-size: 1.4rem; /* Teks brand mengecil */
+}
+
+/* --- 7. LOGO & NAV LINKS --- */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  height: 45px;
+  width: auto;
+  transition: var(--transition);
+}
+
+.nav-brand-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  transition: var(--transition);
+}
+
+.nav-links a {
+  margin-left: 30px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-cta {
+  background: var(--primary);
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 4px;
+}
+
+/* --- 8. MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  
+  .top-bar-content { 
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .navbar { 
+    padding: 15px 5%; 
+  }
+
+  .nav-brand-text { 
+    font-size: 1.4rem; 
+  }
+
+  .nav-links {
+    display: none; /* Disarankan pakai Hamburger Menu nantinya */
+  }
+}
+
+/* HERO SECTION UPDATE */
+/* Color Variables - Menggunakan Oranye KJA */
+:root {
+  --primary: #e86c14; 
+  --primary-dark: #c55a0f;
+  --dark: #111111;
+  --white: #ffffff;
+}
+
+/* HERO SECTION - Background Hitam */
+.hero {
+  position: relative; /* Wajib agar watermark bisa diposisikan absolute di dalamnya */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 8%;
+  background: var(--dark); /* Halaman Hitam */
+  color: var(--white);
+  min-height: 85vh;
+  text-align: center;
+  overflow: hidden; /* Agar logo yang besar tidak merusak layout */
+}
+
+/* WATERMARK LOGO (Bagian yang Anda tanyakan) */
+/* WATERMARK LOGO DENGAN EFEK PARALLAX */
+.hero-bg-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+
+  /* EFEK PARALLAX: Logo tetap diam saat di-scroll, memberikan kesan depth */
+  /* Di beberapa browser, ini akan menciptakan efek 'Fixed Background' yang elegan */
+  position: fixed; 
+}
+
+/* Tambahan agar di Mobile tetap terlihat oke */
+@media (max-width: 768px) {
+  .hero-bg-logo {
+    width: 100%;
+    position: absolute; /* Nonaktifkan fixed di mobile agar tidak berat */
+  }
+}
+
+/* CONTENT TEXT (Agar berada di atas logo) */
+.hero-content {
+  position: relative;
+  z-index: 2; /* Di atas logo watermark */
+  max-width: 850px;
+}
+
+.hero-text h1 {
+  font-size: 3.8rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-text h1 span {
+  color: var(--primary);
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  color: #cccccc;
+  margin-bottom: 40px;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Button Styling */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 15px 35px;
+  border-radius: 6px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+}
+
+/* BUTTONS */
+.btn {
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  margin-left: 15px;
+}
+
+/* GENERAL SECTION */
+.section {
+  padding: 100px 8%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 15px;
+}
+
+.section-header h2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ABOUT SECTION */
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  background: var(--light-gray);
+  padding: 60px;
+  border-radius: 24px;
+}
+
+.about-image {
+  flex: 1;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  display: block;
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h3 {
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* GRID & CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  border-bottom: 4px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-bottom-color: var(--primary);
+}
+
+.card-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+/* PRODUCT CARDS */
+.product-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.price-tag {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* CONTACT SECTION */
+.contact-input {
+  width: 100%;
+  padding: 12px 15px;
+  background: #222;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-input:focus {
+  border-color: var(--primary);
+  background: #2a2a2a;
+}
+
+/* Memastikan responsivitas contact wrapper */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+}
+
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FOOTER */
+.footer {
+  background: var(--dark);
+  color: white;
+  padding: 60px 8% 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 992px) {
+  .hero, .about-container, .contact-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-text h1 { font-size: 2.5rem; }
+  
+  .nav-links { display: none; }
+  
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* RESPONSIVE DESIGN (Saran Perbaikan untuk Handphone) */
+@media (max-width: 768px) {
+  /* 1. Atur Ulang Hero Section */
+  .hero-text h1 {
+    font-size: 2.2rem !important; /* Ukuran teks lebih kecil agar tidak terpotong */
+    line-height: 1.2;
+  }
+  
+  .hero-text p {
+    font-size: 1rem !important;
+    padding: 0 10px;
+  }
+
+  .hero-bg-logo {
+    width: 90% !important; /* Logo background lebih memenuhi layar di HP */
+    opacity: 0.08;
+  }
+
+  /* 2. Navigasi Mobile */
+  .nav-links {
+    display: none; /* Sembunyikan menu standar, nanti bisa ganti dengan Hamburger Menu */
+  }
+
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  /* 3. About & Contact Wrapper (Menjadi satu kolom) */
+  .about-container, .contact-wrapper {
+    flex-direction: column !important;
+    display: block !important;
+    padding: 30px 20px;
+  }
+
+  .contact-form, .contact-details {
+    width: 100% !important;
+    margin-bottom: 30px;
+  }
+
+  /* 4. Partners Section */
+  .section {
+    padding: 50px 20px !important;
+  }
+
+  /* 5. Grid (Services & Products) */
+  .grid {
+    grid-template-columns: 1fr !important; /* Satu kolom per baris agar lega */
+    gap: 20px;
+  }
+
+  .card {
+    padding: 25px 20px;
+  }
+}
+
+/* WHATSAPP FLOATING BUTTON */
+.wa-floating-btn {
+  position: fixed;
+  bottom: 30px;      /* Jarak dari bawah */
+  left: 30px;        /* Jarak dari kiri sesuai permintaan */
+  width: 60px;
+  height: 60px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 9999;     /* Sangat tinggi agar selalu di atas konten apapun */
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite; /* Efek berdenyut lembut */
+}
+
+.wa-floating-btn img {
+  width: 35px;
+  height: 35px;
+}
+
+.wa-floating-btn:hover {
+  transform: scale(1.1); /* Sedikit membesar saat kursor di atasnya */
+  background-color: #20ba5a;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* Animasi Pulse agar klien melirik tombol ini */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Penyesuaian untuk Handphone agar tidak terlalu menutupi layar */
+@media (max-width: 768px) {
+  .wa-floating-btn {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    left: 20px;
+  }
+  .wa-floating-btn img {
+    width: 28px;
+    height: 28px;
+  }
+}
