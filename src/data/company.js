@@ -81,7 +81,7 @@ export const contact = {
 
   // Email resmi yang direncanakan: karyajasaarta@kjarta.com (belum dibuat).
   // Sementara masih memakai Gmail. Ganti baris ini setelah email baru aktif.
-  email: 'Karyajasaarta@gmail.com',
+  email: 'karyajasaarta@kjarta.com',
 
   // Alamat form dari Formspree, contoh: 'https://formspree.io/f/abcdwxyz'.
   // Selama kosong, form memakai cara lama (membuka aplikasi email di perangkat pengunjung).
@@ -89,7 +89,7 @@ export const contact = {
 
   // Isi dengan '/nama-file.pdf' (file di folder public) setelah Company Profile diperbarui.
   // Selama kosong, tombol unduh tidak ditampilkan.
-  companyProfileUrl: '',
+  companyProfileUrl: 'Company Profile PT Karya Jasa Arta.pdf',
 };
 
 export function whatsappLink(message = '') {
