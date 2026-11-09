@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { whatsappLink } from '../data/company';
 
 export default function Products() {
   const primaryColor = '#e86c14';
@@ -131,19 +132,25 @@ export default function Products() {
                 </li>
               ))}
             </ul>
-            <button
+            <a
+              href={whatsappLink(`Halo PT KJA, saya tertarik dengan ${p.name}. Mohon info leasing dan syaratnya.`)}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
+                display: 'block',
+                boxSizing: 'border-box',
                 width: '100%',
                 padding: '12px',
                 borderRadius: '10px',
                 background: '#111',
                 color: '#fff',
-                border: 'none',
-                cursor: 'pointer',
+                textAlign: 'center',
+                textDecoration: 'none',
+                fontSize: '14px',
               }}
             >
-              Leasing Info
-            </button>
+              Tanya Leasing via WhatsApp
+            </a>
           </div>
         ))}
       </div>
@@ -225,6 +232,14 @@ export default function Products() {
                   {t.brand}
                   {t.note ? ` · ${t.note}` : ''}
                 </div>
+                <a
+                  href={whatsappLink(`Halo PT KJA, saya ingin menanyakan harga ${t.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '11px', color: primaryColor, fontWeight: '700', textDecoration: 'none' }}
+                >
+                  Tanya harga
+                </a>
               </div>
             </div>
           ))}

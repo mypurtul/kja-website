@@ -70,3 +70,29 @@ export const customers = {
     'Siloam Hospitals Yogyakarta',
   ],
 };
+
+// Data kontak. Ubah di sini, maka Contact, Footer, tombol WhatsApp, dan tombol produk ikut berubah.
+export const contact = {
+  address:
+    'Jl. Swadaya Raya gg.H.Talab RT01 RW 05 no 87, RT.003/RW.005, Parung Serab, Kec. Ciledug, Kota Tangerang, Banten 15153',
+  phoneDisplay: '+62 811 898 194',
+  phoneTel: '+62811898194',
+  whatsappNumber: '62811898194',
+
+  // Email resmi yang direncanakan: karyajasaarta@kjarta.com (belum dibuat).
+  // Sementara masih memakai Gmail. Ganti baris ini setelah email baru aktif.
+  email: 'Karyajasaarta@gmail.com',
+
+  // Alamat form dari Formspree, contoh: 'https://formspree.io/f/abcdwxyz'.
+  // Selama kosong, form memakai cara lama (membuka aplikasi email di perangkat pengunjung).
+  formEndpoint: 'https://formspree.io/f/mgaajarj',
+
+  // Isi dengan '/nama-file.pdf' (file di folder public) setelah Company Profile diperbarui.
+  // Selama kosong, tombol unduh tidak ditampilkan.
+  companyProfileUrl: '',
+};
+
+export function whatsappLink(message = '') {
+  const base = `https://wa.me/${contact.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
