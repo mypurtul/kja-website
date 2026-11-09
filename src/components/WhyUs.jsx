@@ -82,20 +82,6 @@ export default function WhyUs() {
           </div>
         ))}
       </div>
-
-      {/* Trust Bar / Social Proof */}
-      <div style={{ marginTop: '80px', textAlign: 'center', opacity: '0.5' }}>
-        <p style={{ fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '30px' }}>
-          Trusted by Industry Leaders
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '50px', flexWrap: 'wrap', filter: 'grayscale(100%)' }}>
-          {/* Anda bisa masukkan placeholder logo perusahaan klien di sini */}
-          <span style={{ fontSize: '18px', fontWeight: '700' }}>CORPORATE</span>
-          <span style={{ fontSize: '18px', fontWeight: '700' }}>LOGISTICS</span>
-          <span style={{ fontSize: '18px', fontWeight: '700' }}>MANUFACTURING</span>
-          <span style={{ fontSize: '18px', fontWeight: '700' }}>BANKING</span>
-        </div>
-      </div>
     </section>
   );
 }
